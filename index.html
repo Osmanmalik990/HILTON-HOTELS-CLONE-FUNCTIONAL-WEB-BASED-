@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hilton Hotels – Search & Book (Demo)</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#14213a;--mute:#5d6b82;--line:#dde2ea;--brand:#104c97;--brand2:#0b3570;--gold:#b88a2e;--ok:#17803d;--bad:#b3261e;--field:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1422;--card:#16203a;--ink:#e8edf6;--mute:#9aa8c2;--line:#2a3757;--brand:#5b9aee;--brand2:#3d7fd6;--gold:#e0b45a;--ok:#4cc27a;--bad:#ff8a80;--field:#101a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1422;--card:#16203a;--ink:#e8edf6;--mute:#9aa8c2;--line:#2a3757;--brand:#5b9aee;--brand2:#3d7fd6;--gold:#e0b45a;--ok:#4cc27a;--bad:#ff8a80;--field:#101a31;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--brand2);z-index:30}
+header{background:var(--brand2);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.logo{font:700 26px/1 Georgia,"Times New Roman",serif;letter-spacing:.5px}
+.logo small{font:500 12px "Avenir Next",system-ui,sans-serif;opacity:.75;margin-left:8px}
+button{font:inherit;cursor:pointer}
+.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:8px 14px}
+.hero{background:linear-gradient(135deg,#0b3570,#104c97 60%,#2c6bbd);color:#fff;padding:40px 20px 70px}
+.hero h1{max-width:1180px;margin:0 auto 6px;font:400 clamp(28px,5vw,46px)/1.15 Georgia,serif}
+.hero p{max-width:1180px;margin:0 auto;opacity:.85}
+.search{max-width:1180px;margin:-44px auto 0;background:var(--card);border-radius:14px;padding:18px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:12px;box-shadow:0 8px 28px rgba(10,30,70,.18);position:relative}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px;font-weight:600}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.primary{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:12px 22px;font-weight:700;align-self:end}
+.primary:hover{background:var(--brand2)}.primary:disabled{opacity:.5;cursor:not-allowed}
+.sec{background:transparent;color:var(--brand);border:1px solid var(--brand);border-radius:8px;padding:10px 18px;font-weight:600}
+main{max-width:1180px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns:260px 1fr;gap:24px}
+aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;align-self:start;position:sticky;top:90px}
+aside h3{margin:0 0 10px;font-size:16px}aside fieldset{border:0;padding:0;margin:0 0 18px}
+aside legend{font-weight:700;font-size:14px;margin-bottom:6px;padding:0}
+.chk{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:15px;color:var(--ink);font-weight:400}
+.chk input{width:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top h2{margin:0;font-size:20px}.top select{width:auto}
+.fbtn{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:260px 1fr auto;overflow:hidden;margin-bottom:16px}
+.thumb{min-height:190px;display:flex;align-items:flex-end;padding:14px;color:#fff;font:400 22px/1.1 Georgia,serif;position:relative}
+.thumb span{background:rgba(0,0,0,.35);padding:4px 10px;border-radius:6px;font:600 12px system-ui,sans-serif;position:absolute;top:12px;left:12px}
+.info{padding:16px 18px}.info h3{margin:0;font-size:20px}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}.stars{color:var(--gold);letter-spacing:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:13px;color:var(--mute)}
+.score{display:inline-block;background:var(--brand);color:#fff;border-radius:6px;padding:1px 8px;font-weight:700;font-size:14px;margin-right:6px}
+.buy{padding:16px 18px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-left:1px solid var(--line);min-width:190px}
+.price{font:700 28px/1 Georgia,serif}.price small{font:400 13px system-ui,sans-serif;color:var(--mute);display:block;margin-top:4px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:40px;text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(5,12,28,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+.dh h3{margin:0}.x{background:none;border:0;color:var(--ink);font-size:26px;line-height:1}
+.db{padding:20px}
+.room{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.room:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,transparent)}
+.room input{width:auto;margin-right:10px}
+.sum{background:var(--bg);border-radius:10px;padding:14px;margin:14px 0}
+.sum div{display:flex;justify-content:space-between;margin:3px 0}.sum .t{font-weight:700;font-size:18px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2>div{margin-bottom:10px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.ok{text-align:center}.ok .tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto 10px}
+.code{font:700 28px/1 Georgia,serif;letter-spacing:3px;color:var(--brand);margin:6px 0 14px}
+.res{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.res.cx{opacity:.55}.tag{font-size:12px;font-weight:700;color:var(--ok)}.res.cx .tag{color:var(--bad)}
+.act{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 20px}
+@media(max-width:980px){.search{grid-template-columns:1fr 1fr;margin-top:-40px}.search .primary{grid-column:1/-1}.search>div:first-child{grid-column:1/-1}
+main{grid-template-columns:1fr}.fbtn{display:inline-block}aside{display:none;position:static}aside.open{display:block}
+.card{grid-template-columns:1fr}.thumb{min-height:130px}.buy{border-left:0;border-top:1px solid var(--line);flex-direction:row;align-items:center;text-align:left}}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.logo small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">Hilton<small>Demo booking site</small></div><button class="ghost" id="myBtn">My reservations (<span id="cnt">0</span>)</button></div></header>
+<section class="hero"><h1>Find your stay, anywhere in the world</h1><p>Search destinations, filter by brand, price and amenities, then reserve in a minute.</p></section>
+
+<form class="search" id="sf" autocomplete="off">
+<div><label for="q">Destination or hotel</label><input id="q" list="dl" placeholder="e.g. Karachi, Dubai, Conrad"><datalist id="dl"></datalist></div>
+<div><label for="ci">Check-in</label><input type="date" id="ci"></div>
+<div><label for="co">Check-out</label><input type="date" id="co"></div>
+<div><label for="gu">Guests</label><select id="gu"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+<button class="primary" type="submit">Search hotels</button>
+<div class="err" id="serr" style="grid-column:1/-1;margin:0"></div>
+</form>
+
+<main>
+<aside id="filters">
+<h3>Filter results</h3>
+<fieldset><legend>Max price per night: <span id="pv"></span></legend><input type="range" id="price" min="60" max="900" step="10" value="900"></fieldset>
+<fieldset><legend>Minimum stars</legend><select id="star"><option value="0">Any</option><option value="3">3+</option><option value="4">4+</option><option value="5">5 stars</option></select></fieldset>
+<fieldset><legend>Brand</legend><div id="brands"></div></fieldset>
+<fieldset><legend>Amenities</legend><div id="amen"></div></fieldset>
+<button class="sec" type="button" id="reset" style="width:100%">Clear filters</button>
+</aside>
+<section>
+<div class="top"><h2 id="rc">Hotels</h2><div><button class="sec fbtn" id="fb" type="button">Filters</button> <select id="sort" aria-label="Sort"><option value="rec">Recommended</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="rt">Guest rating</option><option value="st">Star rating</option></select></div></div>
+<div id="list"></div>
+</section>
+</main>
+<footer>Demo project with sample data. No real bookings or payments are made. Reservations are saved only in your browser.</footer>
+
+<dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="dbody"></div></dialog>
+
+<script>
+const H=[
+["Hilton Karachi","Hilton","Karachi","Pakistan",5,185,8.6,["Pool","Wi-Fi","Spa","Gym","Breakfast","Parking"],215],
+["DoubleTree by Hilton Karachi","DoubleTree","Karachi","Pakistan",4,120,8.3,["Pool","Wi-Fi","Gym","Breakfast","Parking"],200],
+["Hampton by Hilton Lahore","Hampton","Lahore","Pakistan",3,75,8.1,["Wi-Fi","Breakfast","Gym","Parking"],170],
+["Hilton Islamabad Margalla","Hilton","Islamabad","Pakistan",5,210,9.0,["Pool","Wi-Fi","Spa","Gym","Breakfast","Pet friendly"],150],
+["Conrad Dubai","Conrad","Dubai","UAE",5,320,9.1,["Pool","Wi-Fi","Spa","Gym","Beach","Breakfast","Parking"],30],
+["Waldorf Astoria Dubai Palm","Waldorf Astoria","Dubai","UAE",5,640,9.4,["Pool","Wi-Fi","Spa","Gym","Beach","Breakfast"],260],
+["Hilton London Tower Bridge","Hilton","London","UK",4,260,8.5,["Wi-Fi","Gym","Breakfast","Pet friendly"],350],
+["Hampton by Hilton New York","Hampton","New York","USA",3,210,8.0,["Wi-Fi","Breakfast","Gym"],20],
+["Conrad New York Midtown","Conrad","New York","USA",5,480,9.0,["Wi-Fi","Spa","Gym","Pool","Breakfast"],240],
+["Hilton Paris Opera","Hilton","Paris","France",4,290,8.7,["Wi-Fi","Gym","Breakfast","Spa"],330],
+["DoubleTree by Hilton Istanbul","DoubleTree","Istanbul","Turkey",4,110,8.4,["Pool","Wi-Fi","Gym","Breakfast","Parking"],10],
+["Conrad Singapore Marina","Conrad","Singapore","Singapore",5,410,9.2,["Pool","Wi-Fi","Spa","Gym","Breakfast"],190],
+["Hilton Tokyo Shinjuku","Hilton","Tokyo","Japan",4,230,8.8,["Wi-Fi","Gym","Breakfast","Spa"],300],
+["Waldorf Astoria Maldives","Waldorf Astoria","Maldives","Maldives",5,880,9.6,["Pool","Wi-Fi","Spa","Beach","Breakfast"],185],
+["Curio Collection Kuala Lumpur","Curio","Kuala Lumpur","Malaysia",4,140,8.5,["Pool","Wi-Fi","Gym","Breakfast","Parking"],120]
+].map((a,i)=>({id:i,name:a[0],brand:a[1],city:a[2],country:a[3],stars:a[4],rate:a[5],rating:a[6],am:a[7],hue:a[8]}));
+const ROOMS=[["Standard room, 1 king bed",1,"Free cancellation"],["Deluxe room, city view",1.25,"Breakfast included"],["Executive suite with lounge",1.8,"Lounge access and breakfast"]];
+const $=s=>document.querySelector(s);
+const brands=[...new Set(H.map(h=>h.brand))],amens=[...new Set(H.flatMap(h=>h.am))].sort();
+const S={q:"",ci:"",co:"",gu:2,brands:new Set(),am:new Set(),star:0,max:900,sort:"rec"};
+const iso=d=>d.toISOString().slice(0,10),addD=(s,n)=>{const d=new Date(s+"T00:00:00");d.setDate(d.getDate()+n);return iso(d)};
+const nights=()=>Math.round((new Date(S.co)-new Date(S.ci))/864e5);
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let store=[];
+function load(){try{store=JSON.parse(localStorage.getItem("hx-res")||"[]")}catch(e){store=[]}$("#cnt").textContent=store.filter(r=>!r.cx).length}
+function save(){try{localStorage.setItem("hx-res",JSON.stringify(store))}catch(e){}$("#cnt").textContent=store.filter(r=>!r.cx).length}
+
+function init(){
+ const t=iso(new Date());S.ci=addD(t,7);S.co=addD(t,9);
+ $("#ci").min=t;$("#ci").value=S.ci;$("#co").value=S.co;$("#co").min=addD(S.ci,1);
+ $("#dl").innerHTML=[...new Set(H.map(h=>h.city))].map(c=>`<option value="${c}">`).join("");
+ $("#brands").innerHTML=brands.map(b=>`<label class="chk"><input type="checkbox" data-b="${b}"> ${b}</label>`).join("");
+ $("#amen").innerHTML=amens.map(b=>`<label class="chk"><input type="checkbox" data-a="${b}"> ${b}</label>`).join("");
+ $("#pv").textContent=money(900);load();render();
+}
+function render(){
+ let r=H.filter(h=>{const q=S.q.toLowerCase();return(!q||[h.name,h.city,h.country,h.brand].join(" ").toLowerCase().includes(q))&&h.rate<=S.max&&h.stars>=S.star&&(!S.brands.size||S.brands.has(h.brand))&&[...S.am].every(a=>h.am.includes(a))});
+ const k=S.sort;r.sort((a,b)=>k=="pa"?a.rate-b.rate:k=="pd"?b.rate-a.rate:k=="rt"?b.rating-a.rating:k=="st"?b.stars-a.stars:b.rating*b.stars-a.rating*a.stars);
+ const n=nights();
+ $("#rc").textContent=r.length+(r.length==1?" hotel":" hotels")+(S.q?` for “${S.q}”`:"");
+ $("#list").innerHTML=r.length?r.map(h=>`<article class="card"><div class="thumb" style="background:linear-gradient(145deg,hsl(${h.hue} 55% 32%),hsl(${(h.hue+40)%360} 60% 50%))"><span>${esc(h.brand)}</span>${esc(h.city)}</div>
+ <div class="info"><h3>${esc(h.name)}</h3><div class="meta"><span class="stars" aria-label="${h.stars} stars">${"★".repeat(h.stars)}</span> · ${esc(h.city)}, ${esc(h.country)}</div>
+ <div><span class="score">${h.rating}</span>${h.rating>=9?"Exceptional":h.rating>=8.5?"Excellent":"Very good"}</div>
+ <div class="chips">${h.am.map(a=>`<span class="chip">${a}</span>`).join("")}</div></div>
+ <div class="buy"><div class="price">${money(h.rate)}<small>per night · ${money(h.rate*n)} for ${n} night${n>1?"s":""}</small></div><button class="primary" data-id="${h.id}">View rooms</button></div></article>`).join("")
+ :`<div class="empty"><b>No hotels match your filters.</b><br>Try a different destination, raise the price limit or clear the filters.</div>`;
+}
+$("#sf").onsubmit=e=>{e.preventDefault();const ci=$("#ci").value,co=$("#co").value;
+ if(!ci||!co){$("#serr").textContent="Choose check-in and check-out dates.";return}
+ if(co<=ci){$("#serr").textContent="Check-out must be after check-in.";return}
+ $("#serr").textContent="";S.ci=ci;S.co=co;S.gu=+$("#gu").value;S.q=$("#q").value.trim();render();$("#list").scrollIntoView({behavior:"smooth"})};
+$("#ci").onchange=e=>{const m=addD(e.target.value||S.ci,1);$("#co").min=m;if($("#co").value<m)$("#co").value=m};
+$("#price").oninput=e=>{S.max=+e.target.value;$("#pv").textContent=money(S.max);render()};
+$("#star").onchange=e=>{S.star=+e.target.value;render()};
+$("#sort").onchange=e=>{S.sort=e.target.value;render()};
+$("#brands").onchange=e=>{const b=e.target.dataset.b;e.target.checked?S.brands.add(b):S.brands.delete(b);render()};
+$("#amen").onchange=e=>{const b=e.target.dataset.a;e.target.checked?S.am.add(b):S.am.delete(b);render()};
+$("#reset").onclick=()=>{S.brands.clear();S.am.clear();S.star=0;S.max=900;$("#price").value=900;$("#star").value=0;$("#pv").textContent=money(900);document.querySelectorAll("aside input[type=checkbox]").forEach(c=>c.checked=false);render()};
+$("#fb").onclick=()=>$("#filters").classList.toggle("open");
+
+const dlg=$("#dlg"),body=$("#dbody");
+$("#dx").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("#list").onclick=e=>{const b=e.target.closest("[data-id]");if(b)openHotel(H[+b.dataset.id])};
+
+function calc(h,ri){const n=nights(),base=h.rate*ROOMS[ri][1]*n,tax=base*.12,fee=base*.05;return{n,base,tax,fee,total:base+tax+fee}}
+function sumHtml(h,ri){const c=calc(h,ri);return`<div class="sum"><div><span>${fmt(S.ci)} → ${fmt(S.co)} (${c.n} night${c.n>1?"s":""}, ${S.gu} guest${S.gu>1?"s":""})</span></div><div><span>Room</span><span>${money(c.base)}</span></div><div><span>Taxes (12%)</span><span>${money(c.tax)}</span></div><div><span>Service fee (5%)</span><span>${money(c.fee)}</span></div><div class="t"><span>Total</span><span>${money(c.total)}</span></div></div>`}
+function openHotel(h){
+ $("#dt").textContent=h.name;let ri=0;
+ const step1=()=>{body.innerHTML=`<p class="meta">${"★".repeat(h.stars)} ${esc(h.city)}, ${esc(h.country)} · ${S.gu} guest${S.gu>1?"s":""}</p>`+ROOMS.map((r,i)=>`<label class="room"><span><input type="radio" name="rm" value="${i}" ${i==ri?"checked":""}><b>${r[0]}</b><br><small style="color:var(--mute);margin-left:24px">${r[2]}</small></span><b>${money(h.rate*r[1])}<small style="font-weight:400"> /night</small></b></label>`).join("")+`<div id="sm">${sumHtml(h,ri)}</div><div class="act"><button class="primary" id="nx">Continue to guest details</button></div>`;
+  body.onchange=e=>{if(e.target.name=="rm"){ri=+e.target.value;$("#sm").innerHTML=sumHtml(h,ri)}};$("#nx").onclick=step2};
+ const step2=()=>{body.onchange=null;body.innerHTML=`<form id="gf" novalidate><div class="grid2"><div><label for="fn">First name</label><input id="fn" autocomplete="given-name"></div><div><label for="ln">Last name</label><input id="ln" autocomplete="family-name"></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div><div><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel"></div><div><label for="cn">Card number (demo)</label><input id="cn" inputmode="numeric" placeholder="4111 1111 1111 1111"></div><div><label for="cx">Expiry (MM/YY)</label><input id="cx" placeholder="08/29"></div></div>
+  <label for="nt">Special requests (optional)</label><input id="nt" placeholder="Late arrival, high floor…"><div class="err" id="ge"></div>${sumHtml(h,ri)}
+  <div class="act"><button type="button" class="sec" id="bk">Back</button><button class="primary" type="submit">Confirm reservation</button></div></form>`;
+  $("#bk").onclick=step1;
+  $("#gf").onsubmit=e=>{e.preventDefault();const v=id=>$("#"+id).value.trim(),er=m=>{$("#ge").textContent=m;return};
+   if(!v("fn")||!v("ln"))return er("Enter the guest’s first and last name.");
+   if(!/^\S+@\S+\.\S+$/.test(v("em")))return er("Enter a valid email address.");
+   if(v("ph").replace(/\D/g,"").length<7)return er("Enter a phone number with at least 7 digits.");
+   if(v("cn").replace(/\D/g,"").length<13)return er("Enter a card number with at least 13 digits.");
+   if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(v("cx")))return er("Enter the expiry date as MM/YY.");
+   const c=calc(h,ri),code="HH"+Math.random().toString(36).slice(2,8).toUpperCase();
+   const r={code,hid:h.id,hotel:h.name,city:h.city,room:ROOMS[ri][0],ci:S.ci,co:S.co,n:c.n,gu:S.gu,total:c.total,name:v("fn")+" "+v("ln"),email:v("em"),note:v("nt"),cx:false,at:Date.now()};
+   store.unshift(r);save();step3(r)}};
+ const step3=r=>{$("#dt").textContent="Reservation confirmed";body.innerHTML=`<div class="ok"><div class="tick">✓</div><p>Thank you, ${esc(r.name)}. A confirmation was sent to ${esc(r.email)} (simulated).</p><div>Confirmation number</div><div class="code">${r.code}</div></div>${detail(r)}<div class="act"><button class="sec" id="pr">Print</button><button class="primary" id="mr">View my reservations</button></div>`;
+  $("#pr").onclick=()=>window.print();$("#mr").onclick=openRes};
+ step1();if(!dlg.open)dlg.showModal();
+}
+function detail(r){return`<div class="sum"><div><b>${esc(r.hotel)}</b><span>${esc(r.city)}</span></div><div><span>${esc(r.room)}</span><span>${r.gu} guest${r.gu>1?"s":""}</span></div><div><span>${fmt(r.ci)} → ${fmt(r.co)}</span><span>${r.n} night${r.n>1?"s":""}</span></div>${r.note?`<div><span>Request</span><span>${esc(r.note)}</span></div>`:""}<div class="t"><span>Total paid</span><span>${money(r.total)}</span></div></div>`}
+function openRes(){
+ $("#dt").textContent="My reservations";
+ body.onchange=null;
+ body.innerHTML=store.length?store.map(r=>`<div class="res ${r.cx?"cx":""}"><div class="tag">${r.cx?"Cancelled":"Confirmed"} · ${r.code}</div>${detail(r)}${r.cx?"":`<div class="act" style="margin-top:0"><button class="sec" data-cx="${r.code}">Cancel reservation</button></div>`}</div>`).join(""):`<div class="empty">You have no reservations yet. Search for a hotel and book your first stay.</div>`;
+ if(!dlg.open)dlg.showModal();
+}
+body.addEventListener("click",e=>{const c=e.target.closest("[data-cx]");if(!c)return;
+ if(c.dataset.sure){const r=store.find(x=>x.code==c.dataset.cx);r.cx=true;save();openRes()}else{c.dataset.sure=1;c.textContent="Tap again to confirm cancellation"}});
+$("#myBtn").onclick=openRes;
+init();
+</script>
+</body>
+</html>
